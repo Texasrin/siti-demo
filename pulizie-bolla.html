@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bolla Pulizie · Impresa di pulizie di zona</title>
+<meta name="description" content="Bolla Pulizie, impresa di pulizie di zona per case, uffici e dopo i lavori. Preventivo in 2 minuti su WhatsApp. Progetto dimostrativo – attività di fantasia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F3D3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pino:#0F3D3E; --pino-2:#155254; --menta:#2FB596; --menta-scura:#1F8F75; --menta-chiara:#DDF6EF; --schiuma:#F4FBF8;
+  --limone:#FFD84D; --limone-scuro:#F2BE00; --bianco:#FFFFFF; --testo:#13302F; --grigio:#557170; --bordo:#CFE7DF;
+  --raggio:22px;
+  --titoli:"Bricolage Grotesque",system-ui,sans-serif; --sans:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--schiuma);color:var(--testo);line-height:1.55;font-size:17px;overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titoli);font-weight:800;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+.contenitore{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:68px 0}
+h2{font-size:clamp(2.1rem,8vw,3.2rem);margin:12px 0 14px}
+.etichetta{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--menta-scura)}
+.etichetta::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid currentColor}
+.sottotitolo{color:var(--grigio);max-width:34em}
+.compare{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.compare.visto{opacity:1;transform:none}
+
+/* Bottoni */
+.bottone{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;white-space:nowrap;border-radius:999px;font-weight:800;font-size:1.02rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--sans);transition:transform .2s,background .2s,box-shadow .2s}
+.bottone svg{width:22px;height:22px;flex:none}
+.bottone:active{transform:scale(.97)}
+.bottone.limone{background:var(--limone);color:var(--pino);box-shadow:0 10px 24px -12px rgba(242,190,0,.95)}
+.bottone.limone:hover{background:var(--limone-scuro)}
+.bottone.wa{background:#1F9D57;color:#fff;box-shadow:0 10px 24px -10px rgba(31,157,87,.8)}
+.bottone.wa:hover{background:#17804A}
+.bottone.chiaro{border-color:rgba(255,255,255,.45);color:#fff}
+.bottone.chiaro:hover{background:#fff;color:var(--pino)}
+.azioni{display:flex;flex-wrap:wrap;gap:12px}
+.azioni .bottone{flex:1 1 160px}
+
+/* Testata */
+.testata{position:absolute;top:0;left:0;right:0;z-index:5;padding:16px 0;color:#fff}
+.testata .contenitore{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--titoli);font-weight:800;font-size:1.3rem;text-decoration:none}
+.logo svg{width:34px;height:34px}
+.testata nav{display:none;gap:24px;font-weight:600;font-size:.95rem}
+.testata nav a{text-decoration:none;opacity:.85}
+.testata nav a:hover{opacity:1}
+.tel-alto{font-weight:800;font-size:.95rem;text-decoration:none;display:flex;align-items:center;gap:6px}
+.tel-alto svg{width:16px;height:16px}
+
+/* Apertura */
+.apertura{position:relative;background:radial-gradient(110% 80% at 85% 5%,#1F6B66 0%,var(--pino) 62%);color:#fff;padding:104px 0 0;overflow:hidden;min-height:100svh;display:flex;flex-direction:column}
+.apertura .contenitore{position:relative;z-index:2;margin-top:auto;margin-bottom:auto}
+.apertura .etichetta{color:#8FE3CF}
+.apertura h1{font-size:clamp(2.9rem,13vw,5.8rem);margin:14px 0 16px}
+.apertura h1 .evidenza{color:var(--limone);position:relative;white-space:nowrap}
+.apertura h1 .evidenza svg{position:absolute;left:-4%;bottom:-.12em;width:108%;height:.35em}
+.apertura h1 .evidenza path{stroke-dasharray:300;stroke-dashoffset:300;animation:sottolinea 1.1s .6s ease forwards}
+@keyframes sottolinea{to{stroke-dashoffset:0}}
+.apertura p.intro{color:#CBE9E1;max-width:27em;font-size:1.1rem;margin-bottom:24px}
+.stato-mini{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:.92rem;font-weight:600;background:rgba(255,255,255,.1);padding:8px 14px;border-radius:999px}
+.pallino{width:10px;height:10px;border-radius:50%;background:var(--limone);flex:none}
+.aperto .pallino{background:#3DDC84;animation:battito 2s infinite}
+@keyframes battito{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+
+/* Finestra che si pulisce */
+.vetro{position:relative;z-index:1;margin:30px auto 0;width:min(520px,92%);aspect-ratio:16/10}
+.vetro svg{width:100%;height:100%}
+.vetro .sporco{animation:pulisci 6s ease-in-out infinite}
+.vetro .spatola{animation:passa 6s ease-in-out infinite}
+@keyframes pulisci{0%,8%{clip-path:inset(0 0 0 0)}55%,80%{clip-path:inset(0 0 0 100%)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes passa{0%,8%{transform:translateX(0)}55%,80%{transform:translateX(330px)}92%{transform:translateX(330px);opacity:0}93%{transform:translateX(0);opacity:0}100%{transform:translateX(0);opacity:1}}
+.bolle span{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.15) 45%,rgba(143,227,207,.25) 70%);border:1px solid rgba(255,255,255,.35);animation:sale linear infinite;z-index:0}
+@keyframes sale{to{transform:translateY(-110vh) translateX(30px)}}
+
+/* Numeri */
+.numeri{background:var(--bianco);padding:0}
+.numeri .contenitore{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.numero{padding:26px 6px;border-right:1px solid var(--bordo)}
+.numero:last-child{border-right:0}
+.numero b{display:block;font-family:var(--titoli);font-weight:800;font-size:clamp(1.8rem,8vw,2.8rem);line-height:1;color:var(--menta-scura)}
+.numero > span{display:block;margin-top:6px;font-size:.82rem;color:var(--grigio);line-height:1.3}
+
+/* Servizi */
+.griglia-servizi{display:grid;gap:14px;margin-top:28px}
+@media(min-width:720px){.griglia-servizi{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.griglia-servizi{grid-template-columns:repeat(3,1fr)}}
+.servizio{background:#fff;border:1px solid var(--bordo);border-radius:var(--raggio);padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s}
+.servizio:hover{transform:translateY(-4px);box-shadow:0 20px 40px -28px rgba(15,61,62,.5)}
+.servizio .icona{width:52px;height:52px;border-radius:16px;background:var(--menta-chiara);display:grid;place-items:center;font-size:1.6rem}
+.servizio h3{font-size:1.35rem}
+.servizio p{color:var(--grigio);font-size:.97rem}
+
+/* Preventivo */
+.preventivo{background:var(--pino);color:#fff;border-radius:34px 34px 0 0}
+.preventivo .etichetta{color:#8FE3CF}
+.preventivo .sottotitolo{color:#CBE9E1}
+.calcolo{display:grid;gap:22px;margin-top:28px}
+@media(min-width:880px){.calcolo{grid-template-columns:1.25fr 1fr;align-items:start}}
+.blocco{background:var(--pino-2);border-radius:var(--raggio);padding:18px 18px 20px}
+.blocco + .blocco{margin-top:12px}
+.blocco > p{font-weight:800;margin-bottom:12px}
+.pastiglie{display:flex;flex-wrap:wrap;gap:8px}
+.pastiglie input{position:absolute;opacity:0;pointer-events:none}
+.pastiglie label{display:inline-flex;align-items:center;gap:6px;border:2px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:600;font-size:.95rem;transition:background .2s,border-color .2s}
+.pastiglie input:checked + label{background:var(--limone);border-color:var(--limone);color:var(--pino);font-weight:800}
+.pastiglie input:focus-visible + label{outline:3px solid #fff}
+.contatore{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.contatore + .contatore{margin-top:12px}
+.contatore span{font-weight:600}
+.pulsanti{display:flex;align-items:center;gap:12px}
+.pulsanti button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:1.4rem;font-weight:800;cursor:pointer;line-height:1}
+.pulsanti button:hover{background:rgba(255,255,255,.12)}
+.pulsanti output{min-width:1.6em;text-align:center;font-family:var(--titoli);font-weight:800;font-size:1.5rem}
+.totale{background:#fff;color:var(--testo);border-radius:var(--raggio);padding:24px;position:sticky;top:16px}
+.totale .cifra{font-family:var(--titoli);font-weight:800;font-size:clamp(2.4rem,10vw,3.4rem);line-height:1;margin:8px 0 6px;color:var(--pino)}
+.totale .dettaglio{color:var(--grigio);font-size:.95rem;margin-bottom:6px}
+.totale ul{list-style:none;margin:12px 0 18px;display:grid;gap:6px;font-size:.93rem}
+.totale li::before{content:"✓ ";color:var(--menta-scura);font-weight:800}
+.totale .bottone{width:100%}
+.totale .nota{font-size:.8rem;color:var(--grigio);margin-top:12px}
+
+/* Prima / dopo */
+.confronto{position:relative;margin-top:26px;border-radius:var(--raggio);overflow:hidden;aspect-ratio:4/3;max-width:680px;background:#ddd;box-shadow:0 24px 50px -30px rgba(15,61,62,.6);user-select:none;touch-action:pan-y}
+.confronto .strato{position:absolute;inset:0}
+.confronto .strato > div,.confronto .strato svg{width:100%;height:100%}
+.confronto .dopo{clip-path:inset(0 0 0 50%)}
+.cartellino{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:.82rem;background:rgba(15,61,62,.88);color:#fff}
+.prima .cartellino{left:14px}
+.dopo .cartellino{right:14px;background:var(--menta-scura)}
+.maniglia{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.maniglia::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:var(--limone);color:var(--pino);display:grid;place-items:center;font-size:1.3rem;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.confronto input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lavori{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.lavori button{font:inherit;font-weight:800;font-size:.92rem;border:2px solid var(--menta-scura);background:#fff;color:var(--menta-scura);padding:8px 16px;border-radius:999px;cursor:pointer}
+.lavori button[aria-pressed=true]{background:var(--menta-scura);color:#fff}
+.didascalia{margin-top:12px;font-size:.95rem;color:var(--grigio)}
+
+/* Passi */
+.passi{background:#fff}
+.lista-passi{display:grid;gap:16px;margin-top:28px;counter-reset:passo}
+@media(min-width:820px){.lista-passi{grid-template-columns:repeat(3,1fr)}}
+.passo{background:var(--schiuma);border-radius:var(--raggio);padding:24px;position:relative}
+.passo::before{counter-increment:passo;content:counter(passo);position:absolute;top:-14px;left:22px;width:40px;height:40px;border-radius:50%;background:var(--limone);color:var(--pino);display:grid;place-items:center;font-family:var(--titoli);font-weight:800;font-size:1.2rem}
+.passo h3{font-size:1.25rem;margin:12px 0 6px}
+.passo p{color:var(--grigio);font-size:.97rem}
+.promesse{display:grid;gap:12px;margin-top:26px}
+@media(min-width:820px){.promesse{grid-template-columns:repeat(3,1fr)}}
+.promessa{display:flex;gap:12px;align-items:flex-start;border:1px dashed var(--bordo);border-radius:18px;padding:16px}
+.promessa span{font-size:1.5rem;line-height:1}
+.promessa b{display:block;font-family:var(--titoli);font-size:1.05rem}
+.promessa p{color:var(--grigio);font-size:.92rem}
+
+/* Recensioni (segnaposto) */
+.recensioni{background:var(--menta-chiara)}
+.riquadro{background:#fff;border:2px dashed var(--menta);border-radius:var(--raggio);padding:28px;margin-top:22px;text-align:center;max-width:640px}
+.riquadro .stelle{font-size:1.6rem;color:var(--limone-scuro);letter-spacing:4px}
+.riquadro h3{font-size:1.35rem;margin:8px 0}
+.riquadro p{color:var(--grigio);font-size:.97rem}
+
+/* Zona e orari */
+.due{display:grid;gap:22px;margin-top:26px}
+@media(min-width:820px){.due{grid-template-columns:1fr 1fr}}
+.scheda{background:#fff;border:1px solid var(--bordo);border-radius:var(--raggio);padding:24px}
+.scheda h3{font-size:1.3rem;margin-bottom:12px}
+.paesi{display:flex;flex-wrap:wrap;gap:8px}
+.paesi span{background:var(--menta-chiara);color:var(--pino);padding:6px 12px;border-radius:999px;font-weight:600;font-size:.92rem}
+.orari{width:100%;border-collapse:collapse;font-size:.97rem}
+.orari td{padding:8px 0;border-bottom:1px solid var(--bordo)}
+.orari td:last-child{text-align:right;font-weight:600}
+.orari tr.oggi td{color:var(--menta-scura);font-weight:800}
+
+/* Domande */
+.domande details{background:#fff;border:1px solid var(--bordo);border-radius:18px;padding:0 18px;margin-top:10px}
+.domande summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.domande summary::-webkit-details-marker{display:none}
+.domande summary::after{content:"+";font-family:var(--titoli);font-size:1.4rem;line-height:1;color:var(--menta-scura);transition:transform .2s}
+.domande details[open] summary::after{transform:rotate(45deg)}
+.domande details p{padding:0 0 16px;color:var(--grigio)}
+
+/* Chiusura */
+.chiusura{background:var(--pino);color:#fff;text-align:center}
+.chiusura h2{color:#fff}
+.chiusura p{color:#CBE9E1;margin:0 auto 24px;max-width:30em}
+.chiusura .azioni{max-width:520px;margin:0 auto}
+
+footer{background:#0A2B2C;color:#9EC4BC;padding:44px 0 110px;text-align:center;font-size:.9rem}
+footer .logo{justify-content:center;color:#fff;margin-bottom:10px}
+footer .dimostrativo{display:inline-block;margin-top:22px;padding:8px 16px;border:1px dashed rgba(158,196,188,.5);border-radius:999px;font-size:.8rem}
+
+/* Barra fissa */
+.barra-fissa{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--bordo);transform:translateY(110%);transition:transform .35s ease}
+.barra-fissa.visibile{transform:none}
+.barra-fissa .bottone{flex:1;min-height:52px;padding:0 12px}
+
+@media(min-width:900px){
+  .testata nav{display:flex}
+  .barra-fissa{display:none}
+  footer{padding-bottom:40px}
+  .apertura{flex-direction:row;align-items:center}
+  .apertura .contenitore{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:30px}
+  .vetro{margin:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .compare{opacity:1;transform:none}
+  .apertura h1 .evidenza path{stroke-dashoffset:0}
+  .vetro .sporco{clip-path:inset(0 0 0 55%)}
+}
+</style>
+</head>
+<body>
+
+<header class="testata">
+  <div class="contenitore">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="22" r="13" fill="#2FB596"/><circle cx="29" cy="12" r="8" fill="#FFD84D"/><circle cx="12" cy="17" r="4" fill="#fff" opacity=".7"/><circle cx="27" cy="9" r="2.5" fill="#fff" opacity=".8"/></svg>
+      Bolla Pulizie
+    </a>
+    <nav aria-label="Menu">
+      <a href="#servizi">Servizi</a>
+      <a href="#preventivo">Preventivo</a>
+      <a href="#lavori">Prima e dopo</a>
+      <a href="#domande">Domande</a>
+    </nav>
+    <a class="tel-alto" href="tel:+390200000000">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      02 0000 0000
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="apertura">
+    <div class="bolle" aria-hidden="true" id="bolle"></div>
+    <div class="contenitore">
+      <div>
+        <span class="etichetta">Impresa di pulizie · Borgofinto e dintorni</span>
+        <h1>Casa pulita,<br>tu <span class="evidenza">libero.<svg viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 30 4, 70 4, 117 10" stroke="#FFD84D" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
+        <p class="intro">Pulizie di casa, uffici e dopo i lavori. Ci dici quante stanze hai e in 2 minuti sai quanto spendi. Vengono sempre le stesse persone.</p>
+        <div class="azioni">
+          <a class="bottone limone" href="#preventivo">Calcola il preventivo</a>
+          <a class="bottone wa" href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20informazioni%20per%20delle%20pulizie" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+            Scrivici
+          </a>
+        </div>
+        <div class="stato-mini" id="stato"><span class="pallino"></span><span id="stato-testo">Rispondiamo su WhatsApp</span></div>
+      </div>
+
+      <div class="vetro" aria-hidden="true">
+        <svg viewBox="0 0 440 275">
+          <defs>
+            <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FE4FF"/><stop offset="1" stop-color="#E8FAFF"/></linearGradient>
+            <clipPath id="vetri"><rect x="30" y="24" width="380" height="226" rx="10"/></clipPath>
+          </defs>
+          <rect x="16" y="10" width="408" height="254" rx="18" fill="#F4FBF8"/>
+          <g clip-path="url(#vetri)">
+            <rect x="30" y="24" width="380" height="226" fill="url(#cielo)"/>
+            <circle cx="340" cy="78" r="26" fill="#FFD84D"/>
+            <path d="M30 210 q60 -40 120 -10 t120 -6 t140 -14 v70 H30z" fill="#7ED9B4"/>
+            <path d="M30 230 q80 -25 160 0 t220 -10 v30 H30z" fill="#2FB596"/>
+            <g class="sporco">
+              <rect x="30" y="24" width="380" height="226" fill="#B9AE8F" opacity=".72"/>
+              <g fill="#8C7F5E" opacity=".55">
+                <circle cx="90" cy="70" r="16"/><circle cx="160" cy="150" r="22"/><circle cx="260" cy="90" r="14"/><circle cx="330" cy="190" r="20"/><circle cx="210" cy="210" r="11"/><circle cx="380" cy="60" r="12"/>
+              </g>
+              <path d="M60 120 q40 -20 80 4 M240 200 q30 -14 70 6 M290 50 q30 10 60 -2" stroke="#7A6E50" stroke-width="5" fill="none" opacity=".5" stroke-linecap="round"/>
+            </g>
+          </g>
+          <rect x="216" y="24" width="8" height="226" fill="#F4FBF8"/>
+          <g class="spatola">
+            <rect x="28" y="30" width="10" height="214" rx="5" fill="#0F3D3E"/>
+            <rect x="14" y="120" width="12" height="34" rx="6" fill="#FFD84D"/>
+            <circle cx="46" cy="60" r="6" fill="#fff" opacity=".8"/><circle cx="50" cy="180" r="4" fill="#fff" opacity=".8"/><circle cx="44" cy="120" r="3" fill="#fff" opacity=".8"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="numeri" aria-label="In breve">
+    <div class="contenitore">
+      <div class="numero"><b>2 min</b><span>per sapere<br>quanto spendi</span></div>
+      <div class="numero"><b>Sempre</b><span>le stesse<br>persone</span></div>
+      <div class="numero"><b>0 €</b><span>di prodotti:<br>li portiamo noi</span></div>
+    </div>
+  </section>
+
+  <!-- SERVIZI -->
+  <section id="servizi">
+    <div class="contenitore">
+      <span class="etichetta compare">Cosa facciamo</span>
+      <h2 class="compare">Una squadra, tutte le pulizie</h2>
+      <p class="sottotitolo compare">Una volta sola o ogni settimana. Decidi tu, cambi quando vuoi.</p>
+      <div class="griglia-servizi">
+        <article class="servizio compare"><div class="icona">🏠</div><h3>Pulizie di casa</h3><p>Ogni settimana o ogni due: pavimenti, bagni, cucina, polvere. Trovi la casa in ordine quando torni.</p></article>
+        <article class="servizio compare"><div class="icona">🧱</div><h3>Dopo lavori o trasloco</h3><p>Polvere di cantiere, calce sui vetri, residui di colla. Ti consegniamo la casa pronta da abitare.</p></article>
+        <article class="servizio compare"><div class="icona">💼</div><h3>Uffici e negozi</h3><p>Prima dell'apertura o dopo la chiusura, così non disturbiamo chi lavora.</p></article>
+        <article class="servizio compare"><div class="icona">🏢</div><h3>Scale e condomini</h3><p>Scale, androni, ascensori e vetri comuni, con il calendario concordato con l'amministratore.</p></article>
+        <article class="servizio compare"><div class="icona">🪟</div><h3>Vetri e tapparelle</h3><p>Dentro e fuori, cassonetti e binari compresi. Anche solo una volta l'anno.</p></article>
+        <article class="servizio compare"><div class="icona">🧼</div><h3>Pulizia a fondo</h3><p>Forno, frigorifero, piastrelle, dietro i mobili. Quella che si rimanda da mesi.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVENTIVO -->
+  <section id="preventivo" class="preventivo">
+    <div class="contenitore">
+      <span class="etichetta compare">Preventivo in 2 minuti</span>
+      <h2 class="compare">Quanto spendi? Scoprilo subito</h2>
+      <p class="sottotitolo compare">Scegli cosa ti serve: la cifra si aggiorna da sola. Poi ce la mandi su WhatsApp e ti confermiamo il giorno.</p>
+
+      <div class="calcolo">
+        <div>
+          <div class="blocco">
+            <p>1. Che pulizia ti serve?</p>
+            <div class="pastiglie" role="radiogroup">
+              <input type="radio" name="tipo" id="t1" value="casa" checked><label for="t1">🏠 Casa</label>
+              <input type="radio" name="tipo" id="t2" value="lavori"><label for="t2">🧱 Dopo lavori</label>
+              <input type="radio" name="tipo" id="t3" value="ufficio"><label for="t3">💼 Ufficio</label>
+            </div>
+          </div>
+          <div class="blocco">
+            <p>2. Quanto è grande?</p>
+            <div class="contatore"><span id="nome-stanze">Stanze (bagni esclusi)</span><div class="pulsanti"><button type="button" data-meno="stanze" aria-label="Una stanza in meno">−</button><output id="stanze">3</output><button type="button" data-piu="stanze" aria-label="Una stanza in più">+</button></div></div>
+            <div class="contatore"><span>Bagni</span><div class="pulsanti"><button type="button" data-meno="bagni" aria-label="Un bagno in meno">−</button><output id="bagni">1</output><button type="button" data-piu="bagni" aria-label="Un bagno in più">+</button></div></div>
+          </div>
+          <div class="blocco" id="blocco-frequenza">
+            <p>3. Ogni quanto?</p>
+            <div class="pastiglie">
+              <input type="radio" name="freq" id="f1" value="1" checked><label for="f1">Una volta</label>
+              <input type="radio" name="freq" id="f2" value="2"><label for="f2">Ogni 2 settimane</label>
+              <input type="radio" name="freq" id="f3" value="3"><label for="f3">Ogni settimana</label>
+            </div>
+          </div>
+          <div class="blocco">
+            <p>4. Qualcosa in più?</p>
+            <div class="pastiglie">
+              <input type="checkbox" name="extra" id="e1" value="vetri"><label for="e1">🪟 Vetri</label>
+              <input type="checkbox" name="extra" id="e2" value="forno"><label for="e2">Forno</label>
+              <input type="checkbox" name="extra" id="e3" value="frigorifero"><label for="e3">Frigorifero</label>
+              <input type="checkbox" name="extra" id="e4" value="balcone"><label for="e4">Balcone</label>
+              <input type="checkbox" name="extra" id="e5" value="stiro"><label for="e5">👕 Stiro 1 ora</label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="totale" aria-live="polite">
+          <span class="etichetta">Prezzo indicativo</span>
+          <div class="cifra" id="cifra">–</div>
+          <p class="dettaglio" id="durata"></p>
+          <ul id="riepilogo"></ul>
+          <a class="bottone wa" id="invia" href="#" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+            Mandalo su WhatsApp
+          </a>
+          <p class="nota">Prezzi di esempio (attività inventata). Il prezzo finale si conferma dopo una foto o un sopralluogo gratuito.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIMA E DOPO -->
+  <section id="lavori">
+    <div class="contenitore">
+      <span class="etichetta compare">Lavori fatti</span>
+      <h2 class="compare">Prima e dopo</h2>
+      <p class="sottotitolo compare">Trascina la linea gialla per vedere la differenza.</p>
+      <div class="lavori" role="group" aria-label="Scegli il lavoro">
+        <button type="button" aria-pressed="true" data-lavoro="0">Cucina</button>
+        <button type="button" aria-pressed="false" data-lavoro="1">Dopo i lavori</button>
+      </div>
+      <div class="confronto compare" id="confronto">
+        <div class="strato prima"><div class="disegno"></div><span class="cartellino">Prima</span></div>
+        <div class="strato dopo"><div class="disegno"></div><span class="cartellino">Dopo</span></div>
+        <div class="maniglia" id="maniglia"></div>
+        <input type="range" min="0" max="100" value="50" id="cursore" aria-label="Sposta per confrontare prima e dopo">
+      </div>
+      <p class="didascalia" id="didascalia"></p>
+    </div>
+  </section>
+
+  <!-- COME FUNZIONA -->
+  <section class="passi">
+    <div class="contenitore">
+      <span class="etichetta compare">Come funziona</span>
+      <h2 class="compare">Tre passi, nessuna sorpresa</h2>
+      <div class="lista-passi">
+        <div class="passo compare"><h3>Ci scrivi</h3><p>Su WhatsApp, con il preventivo qui sopra o due foto. Rispondiamo in giornata.</p></div>
+        <div class="passo compare"><h3>Fissiamo il giorno</h3><p>Il giorno prima ti arriva un promemoria con l'orario e i nomi di chi viene.</p></div>
+        <div class="passo compare"><h3>Puliamo e ti mandiamo la foto</h3><p>A lavoro finito ti scriviamo, anche se non sei in casa. Paghi dopo, non prima.</p></div>
+      </div>
+      <div class="promesse">
+        <div class="promessa compare"><span>👥</span><div><b>Sempre le stesse persone</b><p>Non cambiamo squadra ogni volta: sanno già dove sono le cose.</p></div></div>
+        <div class="promessa compare"><span>🧴</span><div><b>Prodotti nostri</b><p>Portiamo tutto noi. Se preferisci i tuoi, usiamo quelli.</p></div></div>
+        <div class="promessa compare"><span>↩️</span><div><b>Qualcosa non va? Torniamo</b><p>Se un punto non ti convince, ce lo dici entro 24 ore e lo sistemiamo.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENSIONI -->
+  <section class="recensioni">
+    <div class="contenitore">
+      <span class="etichetta compare">Recensioni</span>
+      <h2 class="compare">Cosa dicono i clienti</h2>
+      <div class="riquadro compare">
+        <div class="stelle" aria-hidden="true">★★★★★</div>
+        <h3>Qui vanno le recensioni Google dell'impresa</h3>
+        <p>Questo è un esempio con un'attività inventata, quindi non ci sono recensioni vere. Nel sito di un'impresa reale qui compaiono le sue recensioni di Google, con il voto medio e il link per leggerle tutte.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONA E ORARI -->
+  <section id="zona">
+    <div class="contenitore">
+      <span class="etichetta compare">Dove e quando</span>
+      <h2 class="compare">Veniamo noi da te</h2>
+      <div class="due">
+        <div class="scheda compare">
+          <h3>Zona servita</h3>
+          <p class="sottotitolo" style="margin-bottom:14px">Borgofinto e i paesi entro 15 km. Fuori zona? Scrivici lo stesso.</p>
+          <div class="paesi"><span>Borgofinto</span><span>Rivalunga</span><span>Cascina Nuova</span><span>Ponte Mulino</span><span>San Fittizio</span><span>Molinetto</span></div>
+        </div>
+        <div class="scheda compare">
+          <h3>Orari</h3>
+          <table class="orari" id="orari">
+            <tr data-g="1"><td>Lunedì</td><td>7:00 – 20:00</td></tr>
+            <tr data-g="2"><td>Martedì</td><td>7:00 – 20:00</td></tr>
+            <tr data-g="3"><td>Mercoledì</td><td>7:00 – 20:00</td></tr>
+            <tr data-g="4"><td>Giovedì</td><td>7:00 – 20:00</td></tr>
+            <tr data-g="5"><td>Venerdì</td><td>7:00 – 20:00</td></tr>
+            <tr data-g="6"><td>Sabato</td><td>8:00 – 13:00</td></tr>
+            <tr data-g="0"><td>Domenica</td><td>Chiuso</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMANDE -->
+  <section id="domande" class="domande" style="padding-top:0">
+    <div class="contenitore">
+      <span class="etichetta compare">Domande frequenti</span>
+      <h2 class="compare">Prima che tu ce lo chieda</h2>
+      <details class="compare"><summary>Devo essere in casa?</summary><p>No. Molti clienti ci lasciano le chiavi o un codice: le teniamo con un'etichetta senza indirizzo. A fine lavoro ti mandiamo la foto.</p></details>
+      <details class="compare"><summary>Ho un cane o un gatto, è un problema?</summary><p>Nessun problema. Dicci solo se preferisci che restino in una stanza.</p></details>
+      <details class="compare"><summary>Posso spostare o saltare una pulizia?</summary><p>Sì, basta scriverci su WhatsApp entro il giorno prima. Nessun vincolo: si disdice quando si vuole.</p></details>
+      <details class="compare"><summary>Come si paga?</summary><p>A lavoro finito, con bonifico o carta. Per le pulizie fisse, una volta al mese.</p></details>
+    </div>
+  </section>
+
+  <section class="chiusura">
+    <div class="contenitore">
+      <h2 class="compare">Ti rendiamo il sabato libero</h2>
+      <p class="compare">Scrivici quante stanze hai: ti rispondiamo in giornata con il prezzo e il primo giorno libero.</p>
+      <div class="azioni compare">
+        <a class="bottone limone" href="tel:+390200000000">Chiama</a>
+        <a class="bottone wa" href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20delle%20pulizie" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenitore">
+    <div class="logo">Bolla Pulizie</div>
+    <p>Via delle Spugne Inventate 3 · Borgofinto sul Naviglio (MI)<br>Tel. 02 0000 0000 · P. IVA 00000000000</p>
+    <p class="dimostrativo">Progetto dimostrativo – attività di fantasia</p>
+  </div>
+</footer>
+
+<div class="barra-fissa" data-barra>
+  <a class="bottone limone" href="tel:+390200000000">Chiama</a>
+  <a class="bottone wa" href="https://wa.me/390000000000?text=Buongiorno%2C%20vorrei%20un%20preventivo%20per%20delle%20pulizie" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var NUMERO = "390000000000";
+  var ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Bolle */
+  if(!ridotto){
+    var b = document.getElementById('bolle');
+    for(var i=0;i<14;i++){
+      var s = document.createElement('span'); var d = 12 + Math.random()*46;
+      s.style.width = s.style.height = d+'px';
+      s.style.left = (Math.random()*100)+'%';
+      s.style.animationDuration = (9 + Math.random()*12)+'s';
+      s.style.animationDelay = (-Math.random()*15)+'s';
+      b.appendChild(s);
+    }
+  }
+
+  /* Compare allo scorrimento */
+  var el = document.querySelectorAll('.compare');
+  if('IntersectionObserver' in window && !ridotto){
+    var io = new IntersectionObserver(function(v){ v.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('visto'); io.unobserve(x.target);} }); },{threshold:.12});
+    el.forEach(function(e){ io.observe(e); });
+  } else { el.forEach(function(e){ e.classList.add('visto'); }); }
+
+  /* Aperto / chiuso e giorno di oggi */
+  var ora = new Date(), g = ora.getDay(), h = ora.getHours() + ora.getMinutes()/60;
+  var aperto = (g>=1 && g<=5 && h>=7 && h<20) || (g===6 && h>=8 && h<13);
+  var stato = document.getElementById('stato');
+  if(aperto){ stato.classList.add('aperto'); document.getElementById('stato-testo').textContent = 'Aperti ora · rispondiamo in giornata'; }
+  else { document.getElementById('stato-testo').textContent = 'Chiusi ora · scrivici, rispondiamo alla riapertura'; }
+  var riga = document.querySelector('#orari tr[data-g="'+g+'"]'); if(riga) riga.classList.add('oggi');
+
+  /* Preventivo (prezzi INVENTATI, a titolo di esempio) */
+  var EURO_ORA = 20;
+  var valori = {stanze:3, bagni:1};
+  var limiti = {stanze:[1,8], bagni:[0,4]};
+  var EXTRA = {vetri:{ore:1.5, nome:'vetri'}, forno:{ore:.75, nome:'forno'}, frigorifero:{ore:.5, nome:'frigorifero'}, balcone:{ore:.5, nome:'balcone'}, stiro:{ore:1, nome:'stiro (1 ora)'}};
+  function arrotonda(n,p){ return Math.round(n/p)*p; }
+  function calcola(){
+    var tipo = document.querySelector('input[name=tipo]:checked').value;
+    var freq = +document.querySelector('input[name=freq]:checked').value;
+    var dopoLavori = tipo === 'lavori';
+    document.getElementById('blocco-frequenza').style.display = dopoLavori ? 'none' : '';
+    document.getElementById('nome-stanze').textContent = tipo === 'ufficio' ? 'Locali (bagni esclusi)' : 'Stanze (bagni esclusi)';
+    var ore = 0.8*valori.stanze + 0.7*valori.bagni + (tipo==='ufficio' ? 0.3 : 0.5);
+    if(dopoLavori) ore *= 2.2;
+    var extra = Array.from(document.querySelectorAll('input[name=extra]:checked')).map(function(c){ return EXTRA[c.value]; });
+    extra.forEach(function(e){ ore += e.ore; });
+    ore = Math.max(2, ore);
+    var sconto = dopoLavori ? 1 : (freq===3 ? .85 : freq===2 ? .9 : 1);
+    var persone = ore > 6 ? 2 : 1;
+    var da = arrotonda(ore*EURO_ORA*sconto*.9, 5), a = arrotonda(ore*EURO_ORA*sconto*1.1, 5);
+    document.getElementById('cifra').textContent = da + '–' + a + ' €';
+    var durata = persone > 1 ? 'Circa ' + Math.ceil(ore/2) + ' ore in 2 persone' : 'Circa ' + (Math.round(ore*2)/2).toString().replace('.',',') + ' ore, 1 persona';
+    document.getElementById('durata').textContent = durata + (freq>1 && !dopoLavori ? ' · a pulizia' : '');
+    var nomiTipo = {casa:'Pulizia di casa', lavori:'Pulizia dopo i lavori', ufficio:'Pulizia ufficio'};
+    var nomiFreq = {1:'una volta', 2:'ogni 2 settimane', 3:'ogni settimana'};
+    var voci = [nomiTipo[tipo] + (dopoLavori ? '' : ', ' + nomiFreq[freq]), valori.stanze + (tipo==='ufficio'?' locali':' stanze') + ' e ' + valori.bagni + (valori.bagni===1?' bagno':' bagni'), 'Prodotti e attrezzi compresi'];
+    if(extra.length) voci.splice(2,0,'In più: ' + extra.map(function(e){return e.nome}).join(', '));
+    if(sconto < 1) voci.push('Prezzo ridotto per le pulizie fisse');
+    document.getElementById('riepilogo').innerHTML = voci.map(function(v){ return '<li>'+v+'</li>'; }).join('');
+    var msg = 'Buongiorno, ho fatto il preventivo sul sito: ' + voci[0].toLowerCase() + ', ' + voci[1] + (extra.length ? ', più ' + extra.map(function(e){return e.nome}).join(', ') : '') + '. Mi risulta circa ' + da + '–' + a + ' €. Quando avreste un giorno libero?';
+    document.getElementById('invia').href = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(msg);
+  }
+  document.querySelectorAll('[data-piu],[data-meno]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var k = btn.dataset.piu || btn.dataset.meno, d = btn.dataset.piu ? 1 : -1;
+      valori[k] = Math.min(limiti[k][1], Math.max(limiti[k][0], valori[k] + d));
+      document.getElementById(k).textContent = valori[k];
+      calcola();
+    });
+  });
+  document.querySelectorAll('#preventivo input').forEach(function(i){ i.addEventListener('change', calcola); });
+  calcola();
+
+  /* Prima / dopo (disegni, non foto) */
+  function cucina(dopo){
+    var sporco = !dopo;
+    return '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cucina '+(dopo?'dopo':'prima')+' la pulizia">'+
+      '<rect width="400" height="300" fill="'+(sporco?'#D9D2BF':'#F4FBF8')+'"/>'+
+      '<g fill="'+(sporco?'#CFC6AE':'#FFFFFF')+'" stroke="'+(sporco?'#BDB295':'#DDEFE9')+'">'+Array.from({length:24},function(_,i){return '<rect x="'+(30+(i%8)*43)+'" y="'+(60+Math.floor(i/8)*30)+'" width="43" height="30"/>'}).join('')+'</g>'+
+      '<rect x="20" y="150" width="360" height="16" fill="'+(sporco?'#9D9070':'#0F3D3E')+'"/>'+
+      '<rect x="20" y="166" width="360" height="134" fill="'+(sporco?'#BFB49A':'#DDF6EF')+'"/>'+
+      '<g stroke="'+(sporco?'#9D9070':'#2FB596')+'" stroke-width="3" fill="none"><rect x="40" y="180" width="100" height="100" rx="6"/><rect x="150" y="180" width="100" height="100" rx="6"/><rect x="260" y="180" width="100" height="100" rx="6"/></g>'+
+      '<rect x="170" y="128" width="60" height="22" rx="4" fill="'+(sporco?'#8A7E62':'#9FB3B0')+'"/>'+
+      '<rect x="30" y="20" width="120" height="30" rx="6" fill="'+(sporco?'#B0A588':'#FFFFFF')+'" stroke="'+(sporco?'#9D9070':'#CFE7DF')+'" stroke-width="2"/>'+
+      (sporco
+        ? '<g fill="#7C6E4C" opacity=".55"><circle cx="95" cy="90" r="14"/><circle cx="250" cy="105" r="18"/><circle cx="330" cy="80" r="10"/><ellipse cx="200" cy="157" rx="50" ry="5"/><circle cx="90" cy="230" r="12"/><circle cx="300" cy="250" r="16"/></g><path d="M60 70 q20 30 0 60 M280 64 q-10 40 10 70" stroke="#7C6E4C" stroke-width="4" fill="none" opacity=".45"/>'
+        : '<g fill="#fff"><path d="M330 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M90 200 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFD84D"/><path d="M300 210 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFD84D"/></g>')+
+      '</svg>';
+  }
+  function cantiere(dopo){
+    var sporco = !dopo;
+    return '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stanza '+(dopo?'dopo':'prima')+' la pulizia di fine lavori">'+
+      '<rect width="400" height="300" fill="'+(sporco?'#E2DDD2':'#FBFDFC')+'"/>'+
+      '<rect y="210" width="400" height="90" fill="'+(sporco?'#C9C0AC':'#E9D9BF')+'"/>'+
+      (dopo ? '<g stroke="#D9C4A0" stroke-width="2">'+Array.from({length:9},function(_,i){return '<path d="M'+(i*50)+' 210 v90"/>'}).join('')+'</g>' : '')+
+      '<rect x="230" y="50" width="120" height="120" rx="6" fill="'+(sporco?'#C8D3CF':'#B8ECFF')+'" stroke="'+(sporco?'#A49A84':'#0F3D3E')+'" stroke-width="6"/>'+
+      '<path d="M290 50 v120 M230 110 h120" stroke="'+(sporco?'#A49A84':'#0F3D3E')+'" stroke-width="4"/>'+
+      (sporco
+        ? '<g fill="#F6F3EA" opacity=".85"><circle cx="255" cy="80" r="12"/><circle cx="320" cy="140" r="16"/><path d="M240 130 q20 -10 40 6" stroke="#F6F3EA" stroke-width="8" fill="none"/></g>'+
+          '<g fill="#A89E86"><rect x="40" y="180" width="70" height="40" rx="4"/><rect x="60" y="160" width="50" height="22" rx="3" fill="#BDB49E"/></g>'+
+          '<g fill="#B9B09A" opacity=".8"><ellipse cx="180" cy="250" rx="70" ry="10"/><ellipse cx="320" cy="270" rx="50" ry="8"/><circle cx="120" cy="260" r="6"/><circle cx="250" cy="236" r="5"/></g>'+
+          '<path d="M150 214 l30 -8 20 10" stroke="#8C836E" stroke-width="3" fill="none"/>'
+        : '<g fill="#FFD84D"><path d="M300 60 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M60 230 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g><rect x="40" y="150" width="90" height="60" rx="10" fill="#2FB596"/><rect x="48" y="138" width="74" height="20" rx="8" fill="#5FD0B5"/>')+
+      '</svg>';
+  }
+  var LAVORI = [
+    {disegna:cucina, testo:'Esempio: pulizia a fondo della cucina, piastrelle sgrassate e mobili lucidati.'},
+    {disegna:cantiere, testo:'Esempio: soggiorno dopo l\'imbiancatura, polvere e macchie di calce tolte dai vetri.'}
+  ];
+  var conf = document.getElementById('confronto'), dopoEl = conf.querySelector('.dopo'), man = document.getElementById('maniglia'), cur = document.getElementById('cursore');
+  function mostra(i){
+    conf.querySelector('.prima .disegno').innerHTML = LAVORI[i].disegna(false);
+    conf.querySelector('.dopo .disegno').innerHTML = LAVORI[i].disegna(true);
+    document.getElementById('didascalia').textContent = LAVORI[i].testo + ' (Disegni di esempio: nel sito vero vanno le foto dei lavori.)';
+    document.querySelectorAll('.lavori button').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.lavoro===i ? 'true' : 'false'); });
+  }
+  function sposta(v){ dopoEl.style.clipPath = 'inset(0 0 0 '+v+'%)'; man.style.left = v+'%'; }
+  cur.addEventListener('input', function(){ sposta(cur.value); });
+  document.querySelectorAll('.lavori button').forEach(function(b){ b.addEventListener('click', function(){ mostra(+b.dataset.lavoro); }); });
+  mostra(0); sposta(50);
+
+  /* Barra fissa: compare dopo l'apertura, sparisce sul piè di pagina */
+  var barra = document.querySelector('[data-barra]'), apertura = document.querySelector('.apertura'), piede = document.querySelector('footer');
+  function aggiornaBarra(){
+    var dopo = apertura.getBoundingClientRect().bottom < 80;
+    var fine = piede.getBoundingClientRect().top < window.innerHeight - 40;
+    barra.classList.toggle('visibile', dopo && !fine);
+  }
+  window.addEventListener('scroll', aggiornaBarra, {passive:true}); aggiornaBarra();
+})();
+</script>
+</body>
+</html>
