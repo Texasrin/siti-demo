@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Bottega – siti che accendono la tua attività</title>
+<meta name="description" content="Siti di una pagina, animati, per artigiani, centri estetici e negozi. Prima vedi la bozza gratis, poi decidi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://texasrin.github.io/siti-demo/neon-bottega.html">
+<meta property="og:title" content="Neon Bottega – siti che accendono la tua attività">
+<meta property="og:description" content="Prima vedi la bozza gratis con il tuo nome, poi decidi. Ci scrivi su WhatsApp e ti rispondiamo noi.">
+<meta property="og:image" content="https://texasrin.github.io/siti-demo/og-neon-bottega.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0b14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0b14'/%3E%3Crect x='5' y='9' width='54' height='46' rx='10' fill='none' stroke='%2339e5ff' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='25' font-weight='800' fill='%23ff4f8b' text-anchor='middle'%3ENB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* caratteri ospitati nel sito (licenza SIL Open Font License), niente collegamenti a Google */
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque.woff2) format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+:root{--bg:#0d0b14;--bg2:#15121f;--ink:#fff4ea;--mute:#b3a8c0;--pink:#ff4f8b;--cyan:#39e5ff;--card:#1a1626;--line:#2e2540;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+h1,h2,h3,.tag,.btn,.step b,.scegli button,.faq summary,.sign,.logo{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-weight:800}
+h1{font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin-bottom:14px;letter-spacing:-.01em}
+.glow{color:#fff;text-shadow:0 0 4px #fff,0 0 14px var(--pink),0 0 32px var(--pink),0 0 60px rgba(255,79,139,.55)}
+.lead{color:var(--mute);font-size:1.12rem;max-width:620px}
+.tag{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;font-weight:700;text-shadow:0 0 12px rgba(57,229,255,.55)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:#2a0012;font-weight:800;padding:16px 26px;border-radius:999px;text-decoration:none;font-size:1.05rem;transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 2px rgba(255,255,255,.25) inset,0 0 24px rgba(255,79,139,.45)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 0 2px rgba(255,255,255,.35) inset,0 0 38px rgba(255,79,139,.7)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid #3c3152;box-shadow:none}
+.btn.ghost:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(57,229,255,.35)}
+/* barra in alto con il marchio */
+.top{position:absolute;top:0;left:0;right:0;z-index:3;padding:20px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:1.15rem}
+.logo .nb{display:inline-grid;place-items:center;width:52px;height:42px;border-radius:10px;border:2px solid #eaffff;box-shadow:0 0 8px var(--cyan),inset 0 0 8px var(--cyan);font-size:1.15rem;letter-spacing:-.03em;color:#fff;text-shadow:0 0 6px var(--pink),0 0 14px var(--pink)}
+.top .wa{font-size:.9rem;font-weight:700;color:var(--cyan);text-decoration:none}
+/* hero */
+.hero{min-height:92vh;display:flex;align-items:center;position:relative;padding:110px 0 60px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 50% at 78% 30%,rgba(255,79,139,.18),transparent 70%),radial-gradient(50% 40% at 8% 92%,rgba(57,229,255,.12),transparent 70%)}
+.hero .wrap{position:relative;display:grid;gap:44px;grid-template-columns:1.2fr .8fr;align-items:center}
+.hero p.lead{margin:22px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.phone-box{display:flex;flex-direction:column;align-items:center;gap:16px}
+.phone{position:relative;width:250px;height:520px;border-radius:40px;background:#05040a;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 2px #eaffff,0 0 18px var(--cyan),0 0 46px rgba(57,229,255,.45);animation:float 6s ease-in-out infinite}
+.phone::before{content:"";position:absolute;top:15px;left:50%;width:44px;height:12px;margin-left:-22px;border-radius:8px;background:#05040a;z-index:2}
+.screen{position:relative;width:230px;height:500px;border-radius:31px;overflow:hidden;background:var(--bg2)}
+.screen iframe{position:absolute;top:0;left:0;width:390px;height:848px;border:0;transform:scale(.5897);transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .6s}
+.screen iframe.on{opacity:1}
+.screen .carico{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:.85rem}
+.scegli{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.scegli button{font:inherit;font-size:.85rem;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid #3c3152;background:transparent;color:var(--ink);cursor:pointer;transition:all .2s}
+.scegli button[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#03222a;box-shadow:0 0 16px rgba(57,229,255,.5)}
+.scegli button:focus-visible,.btn:focus-visible,.card:focus-visible,.logo:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.phone-box .apri{color:var(--cyan);font-weight:700;font-size:.9rem;text-decoration:none}
+@keyframes float{50%{transform:translateY(-10px)}}
+/* insegna che si accende, al caricamento */
+.sign{display:inline-block;animation:accendi 1.6s steps(1,end) .3s both}
+@keyframes accendi{0%{opacity:.15}12%{opacity:1}18%{opacity:.15}26%{opacity:1}34%{opacity:.2}46%{opacity:1}100%{opacity:1}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative}
+.step b{display:block;font-size:2.6rem;line-height:1;margin-bottom:12px}
+.step p{color:var(--mute)}
+/* cards */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;text-decoration:none;display:block;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 0 30px rgba(255,79,139,.25)}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--mute);margin-bottom:16px}
+.card span{color:var(--cyan);font-weight:700}
+.list{margin-top:30px;display:grid;gap:14px;max-width:640px}
+.list div{display:flex;gap:14px;align-items:flex-start}
+.list i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 8px var(--pink),inset 0 0 6px var(--pink);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.8rem;margin-top:2px}
+.alt{background:var(--bg2)}
+.chi{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.chi img{width:180px;height:180px;border-radius:24px;display:block}
+/* domande frequenti */
+.faq{margin-top:30px;display:grid;gap:12px;max-width:720px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 24px;transition:background .2s}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:700;font-size:1.08rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #3c3152;display:grid;place-items:center;color:var(--pink);font-size:1.2rem;line-height:1;transition:transform .25s,border-color .25s}
+.faq details[open] summary::after{transform:rotate(45deg);border-color:var(--pink)}
+.faq summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.faq details p{color:var(--mute);padding:0 0 22px;max-width:620px}
+.final{text-align:center}
+.final .lead{margin:0 auto 30px}
+footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.9rem}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}
+@media(max-width:760px){
+  .hero .wrap,.steps,.grid2{grid-template-columns:1fr}
+  .chi{grid-template-columns:1fr}
+  .chi img{width:140px;height:140px}
+  section{padding:60px 0}
+  .top .wa{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Neon Bottega, torna in alto"><span class="nb">NB</span>Neon Bottega</a>
+    <a class="wa" href="https://wa.me/393297825319?text=Ciao%2C%20ho%20visto%20la%20pagina%20di%20Neon%20Bottega%20e%20vorrei%20saperne%20di%20pi%C3%B9." target="_blank" rel="noopener" data-goatcounter-click="nb-whatsapp-barra">Scrivici su WhatsApp →</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="tag">Siti per artigiani, centri estetici e negozi</div>
+      <h1>Siti che <span class="sign glow">accendono</span><br>la tua attività.</h1>
+      <p class="lead">Neon Bottega fa siti di una pagina, animati, per chi lavora bene ma su Google si vede poco: idraulici, elettricisti, centri estetici, imprese di pulizia e non solo. Prima ti facciamo vedere la bozza con il tuo nome, poi decidi.</p>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/393297825319?text=Ciao%2C%20ho%20visto%20la%20pagina%20di%20Neon%20Bottega%20e%20vorrei%20saperne%20di%20pi%C3%B9." target="_blank" rel="noopener" data-goatcounter-click="nb-whatsapp-alto">Scrivici su WhatsApp</a>
+        <a class="btn ghost" href="#esempi">Guarda gli esempi</a>
+      </div>
+    </div>
+    <div class="phone-box">
+      <div class="phone">
+        <div class="screen" data-schermo>
+          <div class="carico">Carico l'esempio…</div>
+        </div>
+      </div>
+      <div class="scegli" role="group" aria-label="Scegli quale esempio vedere nel telefono">
+        <button type="button" data-demo="idraulico-goccia-blu.html" aria-pressed="true">Idraulico</button>
+        <button type="button" data-demo="elettricista-scintilla.html" aria-pressed="false">Elettricista</button>
+        <button type="button" data-demo="estetica-petalo.html" aria-pressed="false">Centro estetico</button>
+        <button type="button" data-demo="pulizie-bolla.html" aria-pressed="false">Pulizie</button>
+      </div>
+      <a class="apri" href="https://texasrin.github.io/siti-demo/idraulico-goccia-blu.html" target="_blank" rel="noopener" data-apri data-goatcounter-click="nb-apri-demo-schermo-intero">Apri l'esempio a schermo intero →</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="tag rv">Come funziona</div>
+    <h2 class="rv">Tre passi, nessun rischio.</h2>
+    <p class="lead rv">Non paghi per vedere com'è.</p>
+    <div class="steps">
+      <div class="step rv"><b class="glow">1</b><h3>Ti prepariamo la bozza</h3><p>Solo con dati veri e pubblici: Google Maps, recensioni, profili online. Con il tuo nome e la tua zona.</p></div>
+      <div class="step rv d1"><b class="glow">2</b><h3>La guardi con calma</h3><p>La vedi dal telefono. Se manca qualcosa (servizi, foto, orari) la sistemiamo insieme, come vuoi tu.</p></div>
+      <div class="step rv d2"><b class="glow">3</b><h3>Se ti piace, si accende</h3><p>Indirizzo tuo, sito sempre online. Se non ti convince, nessun problema.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="esempi">
+  <div class="wrap">
+    <div class="tag rv">Esempi</div>
+    <h2 class="rv">Guarda com'è fatto.</h2>
+    <p class="lead rv">Quattro siti dimostrativi, con attività inventate. Il tuo sarebbe così, ma con il tuo nome e le tue recensioni.</p>
+    <div class="grid2">
+      <a class="card rv" href="https://texasrin.github.io/siti-demo/idraulico-goccia-blu.html" target="_blank" rel="noopener" data-goatcounter-click="nb-apri-demo-idraulico">
+        <h3>Idraulico</h3><p>Chiamata e WhatsApp a portata di pollice, la zona dove lavori, le recensioni.</p><span>Apri l'esempio →</span>
+      </a>
+      <a class="card rv d1" href="https://texasrin.github.io/siti-demo/elettricista-scintilla.html" target="_blank" rel="noopener" data-goatcounter-click="nb-apri-demo-elettricista">
+        <h3>Elettricista</h3><p>Lampadina animata, servizi chiari e una checklist per il cliente.</p><span>Apri l'esempio →</span>
+      </a>
+      <a class="card rv d2" href="https://texasrin.github.io/siti-demo/estetica-petalo.html" target="_blank" rel="noopener" data-goatcounter-click="nb-apri-demo-estetica">
+        <h3>Centro estetico</h3><p>La cliente sceglie i trattamenti e prenota su WhatsApp, direttamente da te.</p><span>Apri l'esempio →</span>
+      </a>
+      <a class="card rv d1" href="https://texasrin.github.io/siti-demo/pulizie-bolla.html" target="_blank" rel="noopener" data-goatcounter-click="nb-apri-demo-pulizie">
+        <h3>Impresa di pulizie</h3><p>Il cliente sceglie stanze e bagni e chiede il preventivo su WhatsApp.</p><span>Apri l'esempio →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tag rv">Cosa ottieni</div>
+    <h2 class="rv">Una vetrina sempre accesa.</h2>
+    <div class="list">
+      <div class="rv"><i>✓</i><p>Un sito di una pagina, veloce, che si legge bene dal telefono.</p></div>
+      <div class="rv d1"><i>✓</i><p>Animazioni leggere, per non sembrare uno dei soliti siti tutti uguali.</p></div>
+      <div class="rv d2"><i>✓</i><p>Un indirizzo tutto tuo e il sito sempre online.</p></div>
+      <div class="rv"><i>✓</i><p>Modifiche e aggiornamenti quando ti servono: ce li scrivi su WhatsApp.</p></div>
+      <div class="rv d1"><i>✓</i><p>Solo informazioni vere: se manca qualcosa, la completiamo insieme. Niente inventato.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap chi">
+    <img class="rv" src="neon-bottega-insegna.png" alt="Insegna al neon di Neon Bottega" width="480" height="480" loading="lazy">
+    <div>
+      <div class="tag rv">Chi c'è dietro</div>
+      <h2 class="rv">Una bottega, non un call center.</h2>
+      <p class="lead rv">Dietro Neon Bottega c'è Gabriele. Facciamo siti semplici per chi lavora: i tuoi servizi, le tue recensioni e il tasto per chiamarti. Ci scrivi su WhatsApp e ti risponde una persona, sempre la stessa.</p>
+    </div>
+  </div>
+</section>
+
+<section id="domande">
+  <div class="wrap">
+    <div class="tag rv">Domande frequenti</div>
+    <h2 class="rv">Prima di scriverci.</h2>
+    <div class="faq">
+      <details class="rv">
+        <summary>La bozza si paga?</summary>
+        <p>No. La bozza è gratis e non ti impegna a niente: la guardi con calma e, se non ti convince, finisce lì.</p>
+      </details>
+      <details class="rv d1">
+        <summary>C'è un vincolo?</summary>
+        <p>No. Il sito lo paghi una volta, poi c'è una piccola quota mensile per tenerlo online e aggiornarlo. La disdici quando vuoi, senza penali.</p>
+      </details>
+      <details class="rv d2">
+        <summary>Chi aggiorna il sito?</summary>
+        <p>Noi. Ci scrivi su WhatsApp cosa cambiare (orari, ferie, un servizio nuovo) e lo sistemiamo. Tu non devi imparare niente.</p>
+      </details>
+      <details class="rv">
+        <summary>Quanto tempo ci vuole?</summary>
+        <p>Da quando abbiamo le tue informazioni (servizi, zona, orari e qualche foto), in circa una settimana il sito è online.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="rv">Accendiamo <span class="glow">la tua</span>?</h2>
+    <p class="lead rv">Scrivici un messaggio: ti diciamo cosa ci serve e prepariamo la bozza.</p>
+    <a class="btn rv d1" href="https://wa.me/393297825319?text=Ciao%2C%20vorrei%20vedere%20una%20bozza%20del%20mio%20sito%20da%20Neon%20Bottega." target="_blank" rel="noopener" data-goatcounter-click="nb-whatsapp-fondo">Scrivici su WhatsApp</a>
+  </div>
+</section>
+
+<footer>© 2026 Neon Bottega · siti che accendono la tua attività</footer>
+
+<script>
+(function(){
+  var base="https://texasrin.github.io/siti-demo/";
+  var schermo=document.querySelector('[data-schermo]'), apri=document.querySelector('[data-apri]');
+  var bottoni=[].slice.call(document.querySelectorAll('[data-demo]'));
+  var cache={}, attuale=0, timer=null, fermo=false;
+  function mostra(i){
+    attuale=i; var nome=bottoni[i].dataset.demo;
+    bottoni.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
+    apri.href=base+nome;
+    if(!cache[nome]){
+      var f=document.createElement('iframe');
+      f.src=base+nome; f.setAttribute('scrolling','no'); f.title='Esempio di sito: '+bottoni[i].textContent; f.tabIndex=-1; f.setAttribute('aria-hidden','true');
+      f.addEventListener('load',function(){f.dataset.pronto='1'; if(bottoni[attuale].dataset.demo===nome) accendi(nome)});
+      schermo.appendChild(f); cache[nome]=f;
+    }
+    accendi(nome);
+  }
+  function accendi(nome){
+    Object.keys(cache).forEach(function(k){cache[k].classList.toggle('on',k===nome&&cache[k].dataset.pronto==='1')});
+  }
+  function giro(){ if(fermo) return; timer=setTimeout(function(){mostra((attuale+1)%bottoni.length); giro()},7000) }
+  bottoni.forEach(function(b,i){b.addEventListener('click',function(){fermo=true; clearTimeout(timer); mostra(i)})});
+  mostra(0);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) giro();
+})();
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<!-- Contatore visite e clic (GoatCounter: senza cookie). Non conta quando la pagina è dentro un'altra pagina. -->
+<script>
+if (window.top === window.self) {
+  var gc = document.createElement('script');
+  gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://gabriele-siti.goatcounter.com/count');
+  document.head.appendChild(gc);
+}
+</script>
+</body>
+</html>
