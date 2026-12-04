@@ -96,6 +96,20 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.9rem}
   section{padding:60px 0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.chi{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:clamp(24px,5vw,56px);align-items:center;margin-top:18px}
+.chi-foto{margin:0;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.chi-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.chi-testo h2{margin-top:0}
+.chi-dove{color:var(--acc2);font-weight:600;margin:6px 0 14px}
+.chi-punti{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px}
+.chi-punti li{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.chi-punti i{font-style:normal;color:var(--acc);font-weight:700}
+.chi-wa{display:inline-block;color:var(--acc);font-weight:600;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.segnaposto{background:#ffe066;color:#3a2e00;border-radius:6px;padding:0 6px}
+.foto-segnaposto{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:1.1rem;border-radius:0;padding:16px}
+.foto-segnaposto small{font-weight:400;font-size:.8rem;margin-top:6px}
+@media (max-width:700px){.chi{grid-template-columns:1fr}.chi-foto{max-width:260px}}
 </style>
 </head>
 <body>
@@ -180,8 +194,23 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.9rem}
 <section class="alt">
   <div class="wrap">
     <div class="tag rv">Chi sono</div>
-    <h2 class="rv">Gabriele</h2>
-    <p class="lead rv">Mi chiamo Gabriele e faccio siti semplici per chi lavora in zona: i tuoi servizi, le tue recensioni e il tasto per chiamarti. Mi scrivi su WhatsApp e ti rispondo io, di persona.</p>
+    <div class="chi">
+      <figure class="chi-foto rv">
+        <img src="gabriele.jpg" alt="Gabriele T., foto" width="600" height="800" loading="lazy">
+      </figure>
+      <div class="chi-testo">
+        <h2 class="rv">Gabriele T.</h2>
+        <p class="chi-dove rv">Abito a Milano, lavoro con chi ha un'attività qui intorno.</p>
+        <p class="lead rv">Faccio siti semplici per chi lavora in zona: i tuoi servizi, le tue recensioni e il tasto per chiamarti. Mi scrivi su WhatsApp e ti rispondo io, di persona.</p>
+        <p class="lead rv">Ho visto troppi bravi artigiani che su Google non si trovano. Io sistemo quello, tu continui a fare il tuo lavoro.</p>
+        <ul class="chi-punti">
+          <li class="rv"><i>✓</i>Ti rispondo io, non un'agenzia o un call center.</li>
+          <li class="rv d1"><i>✓</i>Vedi la bozza col tuo nome prima di decidere, gratis.</li>
+          <li class="rv d2"><i>✓</i>Paghi la prima metà solo se la bozza ti piace.</li>
+        </ul>
+        <a class="chi-wa rv" href="https://wa.me/393297825319?text=Ciao%20Gabriele%2C%20ho%20visto%20la%20tua%20pagina%20e%20vorrei%20saperne%20di%20pi%C3%B9." target="_blank" rel="noopener" data-goatcounter-click="presentazione-whatsapp-chi">Scrivimi su WhatsApp</a>
+      </div>
+    </div>
   </div>
 </section>
 
