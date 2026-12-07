@@ -51,7 +51,8 @@ h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin-bottom:14px;letter
 .screen{position:relative;width:230px;height:500px;border-radius:31px;overflow:hidden;background:var(--bg2)}
 .screen iframe{position:absolute;top:0;left:0;width:390px;height:848px;border:0;transform:scale(.5897);transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .6s}
 .screen iframe.on{opacity:1}
-.screen .carico{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:.85rem}
+.screen .ant{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .5s}
+.screen .ant.on{opacity:1}
 .scegli{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .scegli button{font:inherit;font-size:.85rem;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid #34475a;background:transparent;color:var(--ink);cursor:pointer;transition:all .2s}
 .scegli button[aria-pressed="true"]{background:var(--acc2);border-color:var(--acc2);color:#04201d}
@@ -128,7 +129,10 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.9rem}
     <div class="phone-box">
       <div class="phone">
         <div class="screen" data-schermo>
-          <div class="carico">Carico l'esempio…</div>
+          <img class="ant on" data-ant="idraulico-goccia-blu.html" src="anteprima-idraulico-goccia-blu.jpg" alt="" width="500" height="1087" fetchpriority="high">
+          <img class="ant" data-ant="elettricista-scintilla.html" src="anteprima-elettricista-scintilla.jpg" alt="" width="500" height="1087">
+          <img class="ant" data-ant="estetica-petalo.html" src="anteprima-estetica-petalo.jpg" alt="" width="500" height="1087">
+          <img class="ant" data-ant="pulizie-bolla.html" src="anteprima-pulizie-bolla.jpg" alt="" width="500" height="1087">
         </div>
       </div>
       <div class="scegli" role="group" aria-label="Scegli quale esempio vedere nel telefono">
@@ -254,10 +258,12 @@ footer{padding:30px 0;text-align:center;color:var(--mute);font-size:.9rem}
   var base="https://texasrin.github.io/siti-demo/";
   var schermo=document.querySelector('[data-schermo]'), apri=document.querySelector('[data-apri]');
   var bottoni=[].slice.call(document.querySelectorAll('[data-demo]'));
+  var anteprime=[].slice.call(document.querySelectorAll('[data-ant]'));
   var cache={}, attuale=0, timer=null, fermo=false;
   function mostra(i){
     attuale=i; var nome=bottoni[i].dataset.demo;
     bottoni.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
+    anteprime.forEach(function(a){a.classList.toggle('on',a.dataset.ant===nome)});
     apri.href=base+nome;
     if(!cache[nome]){
       var f=document.createElement('iframe');
